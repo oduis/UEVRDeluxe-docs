@@ -1,4 +1,9 @@
-## How to submit a UEVR Easy Injector game profile to the online database
+---
+layout: default
+title: Submit a profile
+description: Share a battle-tested UEVR Easy Injector game profile with the community by publishing it to the online database.
+---
+
 Have you built a battle-tested, working profile? This is how to publish it to the community so everyone can enjoy your work:
 
 ### 1. Test it to make sure quality is good

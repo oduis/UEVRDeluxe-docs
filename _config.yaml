@@ -1,5 +1,5 @@
 # Site settings
-title: Unreal VR Easy Injector
+title: UEVR Easy Injector
 description: > # this means to break the line
   User-friendly app that lets you play standard PC Unreal engine games in virtual reality using UEVR.
 url: "https://www.uevrdeluxe.org" # the base hostname & protocol for your site
@@ -28,10 +28,12 @@ exclude:
 
 # Navigation settings
 navigation:
-  - title: "Home"
-    url: "/index"
-  - title: "UEVR tutorial"
+  - title: "Features"
+    url: "/features"
+  - title: "Getting started"
     url: "/UEVRTutorial"
-  - title: "Submit profile"
+  - title: "Submit Profiles"
     url: "/SubmitProfile"
+  - title: "FAQ"
+    url: "/faq"
 

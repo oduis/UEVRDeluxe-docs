@@ -1,4 +1,10 @@
-New to UEVR and want to play common flatscreen PC games in virtual reality using a headset such as Meta Quest? Here's how to get started. Click a section heading to expand it.
+---
+layout: default
+title: Getting started
+description: A step-by-step beginner tutorial for playing Unreal Engine games in VR with UEVR Easy Injector and a Meta Quest or PC VR headset.
+---
+
+New to UEVR and want to play common flatscreen PC games in virtual reality using a headset such as Meta Quest? Here's how to get started.
 
 ## 1. Ensure your PC can handle it  
 VR requires rendering at a very high resolution, and the experience is sensitive to low frame rates. Therefore, you need a modern, powerful PC. Your graphics card should be particularly powerful and have ample VRAM. If the game you want to play does not achieve high frame rates at high resolutions in normal flatscreen mode, it is unlikely to perform well in VR.
