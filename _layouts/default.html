@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en-US' }}">
+  <head>
+    <meta charset="UTF-8">
+    {% seo %}
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1a6dff">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css?v=' | append: site.github.build_revision | relative_url }}">
+  </head>
+  <body>
+    <a id="skip-to-content" href="#content">Skip to the content.</a>
+
+    <header class="site-navbar" role="banner">
+      <div class="container navbar-inner">
+        <a class="brand-link" href="{{ '/' | relative_url }}">
+          <span class="brand-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3.5 6.8V17.2L12 22L20.5 17.2V6.8L12 2Z" fill="#1A6DFF"/>
+              <path d="M12 2L20.5 6.8L12 11.6L3.5 6.8L12 2Z" fill="#60A5FA"/>
+              <path d="M12 11.6V22L20.5 17.2V6.8L12 11.6Z" fill="#1557D6"/>
+              <path d="M8.5 10.2L12 12.2L15.5 10.2" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="brand-name">{{ site.title | default: "UEVR Easy Injector" }}</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Primary navigation">
+          {% for item in site.navigation %}
+            {% assign item_url = item.url | relative_url %}
+            {% assign is_active = false %}
+            {% if page.url == item.url or page.url == item_url %}
+              {% assign is_active = true %}
+            {% elsif item.url == "/index" and page.url == "/" %}
+              {% assign is_active = true %}
+            {% elsif page.url contains item.url and item.url != "/index" %}
+              {% assign is_active = true %}
+            {% endif %}
+            <a class="nav-link{% if is_active %} is-active{% endif %}" href="{{ item_url }}">{{ item.title }}</a>
+          {% endfor %}
+          <a class="nav-cta" href="https://github.com/oduis/UEVRDeluxe/releases">
+            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 3V12.5M10 12.5L6.25 8.75M10 12.5L13.75 8.75M4 15.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download</span>
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <section class="hero-section{% unless page.url == '/' or page.url == '/index.html' %} hero-compact{% endunless %}">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          {% if page.url == '/' or page.url == '/index.html' %}
+            <h1 class="hero-title">{{ site.title | default: site.github.repository_name }}</h1>
+            <p class="hero-subtitle">{{ site.description | default: site.github.project_tagline }}</p>
+            <div class="hero-actions">
+              <a class="btn-primary" href="https://github.com/oduis/UEVRDeluxe/releases">
+                <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path d="M10 3V12.5M10 12.5L6.25 8.75M10 12.5L13.75 8.75M4 15.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Download latest release</span>
+              </a>
+              <a class="btn-secondary" href="{{ '/UEVRTutorial' | relative_url }}">
+                <span>Beginner tutorial</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          {% else %}
+            <h1 class="hero-title">{{ page.title | default: site.title }}</h1>
+            {% if page.description %}
+              <p class="hero-subtitle">{{ page.description }}</p>
+            {% endif %}
+          {% endif %}
+        </div>
+      </div>
+    </section>
+
+    <div class="page-body">
+      <div class="container">
+        <main id="content" class="main-content" role="main">
+          {{ content }}
+        </main>
+
+        <aside class="bottom-cta" aria-label="Download UEVR Easy Injector">
+          <div class="bottom-cta-copy">
+            <h2>{{ site.title | default: "Unreal Easy Injector" }}</h2>
+            <p>{{ site.description }}</p>
+          </div>
+          <a class="btn-cta-white" href="https://github.com/oduis/UEVRDeluxe/releases">
+            <svg class="icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M10 3V12.5M10 12.5L6.25 8.75M10 12.5L13.75 8.75M4 15.5H16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download latest release</span>
+          </a>
+        </aside>
+      </div>
+    </div>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span class="brand-icon small" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2L3.5 6.8V17.2L12 22L20.5 17.2V6.8L12 2Z" fill="#1A6DFF"/>
+              <path d="M12 2L20.5 6.8L12 11.6L3.5 6.8L12 2Z" fill="#60A5FA"/>
+              <path d="M12 11.6V22L20.5 17.2V6.8L12 11.6Z" fill="#1557D6"/>
+            </svg>
+          </span>
+          <span class="footer-title">{{ site.title | default: "UEVR Easy Injector" }}</span>
+          <span class="footer-sep" aria-hidden="true">|</span>
+          <span class="footer-credit">Powered by <a href="https://github.com/praydog/UEVR">Praydog's UEVR</a></span>
+        </div>
+
+        <a class="footer-github" href="https://github.com/{{ site.social.github | default: 'oduis' }}/UEVRDeluxe">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+          </svg>
+          <span>GitHub</span>
+        </a>
+      </div>
+    </footer>
+  </body>
+</html>

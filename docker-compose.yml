@@ -1,0 +1,16 @@
+services:
+  jekyll:
+    image: jekyll/jekyll:pages
+    working_dir: /srv/jekyll
+    command: >
+      jekyll serve
+      --host 0.0.0.0
+      --livereload
+      --force_polling
+
+    ports:
+      - "4000:4000"
+      - "35729:35729"
+
+    volumes:
+      - .:/srv/jekyll

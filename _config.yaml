@@ -1,5 +1,5 @@
 # Site settings
-title: Unreal Easy Injector
+title: Unreal VR Easy Injector
 description: > # this means to break the line
   User-friendly app that lets you play standard PC Unreal engine games in virtual reality using UEVR.
 url: "https://www.uevrdeluxe.org" # the base hostname & protocol for your site
@@ -18,6 +18,13 @@ social:
 # Plugins
 plugins:
   - jekyll-seo-tag
+  - jekyll-optional-front-matter
+  - jekyll-default-layout
+  - jekyll-titles-from-headings
+  - jekyll-relative-links
+
+exclude:
+  - docker-compose.yml
 
 # Navigation settings
 navigation:
